@@ -1,0 +1,70 @@
+/* SY-UI — shared settings sheet + gear for the five apps */
+#syuiGear{
+  position:fixed;right:14px;bottom:calc(var(--syui-off,76px) + 54px + env(safe-area-inset-bottom));
+  z-index:86;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;
+  background:color-mix(in srgb, var(--card,#fff) 78%, transparent);
+  border:1px solid color-mix(in srgb, var(--ink,#111) 16%, transparent);
+  color:var(--ink,#111);
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 6px 20px rgba(10,20,16,.14);
+  transition:transform .16s,background .16s;
+}
+#syuiGear:hover{background:var(--card,#fff)}
+#syuiGear:active{transform:scale(.93)}
+#syuiGear svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+@media(min-width:900px){#syuiGear{--syui-off:24px}}
+
+#syuiSheet{position:fixed;inset:0;z-index:520;display:none;padding:0;padding-bottom:env(safe-area-inset-bottom)}
+#syuiSheet.on{display:block}
+#syuiSheet .syui-bg{position:absolute;inset:0;background:rgba(8,18,14,.42);backdrop-filter:blur(3px)}
+#syuiSheet .syui-panel{
+  position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;
+  background:var(--card,#fff);color:var(--ink,#111);
+  border-top:1px solid color-mix(in srgb,var(--ink,#111) 12%, transparent);
+  border-radius:26px 26px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));
+  box-shadow:0 -20px 60px rgba(8,18,14,.24);
+  transform:translateY(16px);opacity:0;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .2s;
+  font-family:inherit;
+}
+#syuiSheet.on .syui-panel{transform:none;opacity:1}
+@media(min-width:640px){
+  #syuiSheet{display:none;place-items:center;padding:24px}
+  #syuiSheet.on{display:grid}
+  #syuiSheet .syui-panel{position:relative;left:auto;right:auto;bottom:auto;width:min(430px,100%);border-radius:24px;border:1px solid color-mix(in srgb,var(--ink,#111) 12%, transparent);padding:8px 22px 22px}
+}
+#syuiSheet .syui-grab{width:38px;height:4px;border-radius:99px;background:color-mix(in srgb,var(--ink,#111) 18%, transparent);margin:6px auto 2px}
+#syuiSheet .syui-head{display:flex;align-items:center;justify-content:space-between;padding:10px 0 12px}
+#syuiSheet .syui-head h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.3;font-family:inherit}
+#syuiSheet .syui-x{width:34px;height:34px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink,#111) 14%, transparent);background:color-mix(in srgb,var(--ink,#111) 4%, var(--card,#fff));display:grid;place-items:center;cursor:pointer}
+#syuiSheet .syui-x svg{width:15px;height:15px;stroke:var(--ink,#111);fill:none;stroke-width:1.8;stroke-linecap:round}
+#syuiSheet .syui-label{margin:12px 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--ink,#111) 55%, transparent)}
+#syuiSheet .syui-langs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#syuiSheet .syui-lang{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;
+  min-height:46px;padding:0 13px;border-radius:13px;cursor:pointer;
+  background:color-mix(in srgb,var(--ink,#111) 4%, var(--card,#fff));
+  border:1px solid color-mix(in srgb,var(--ink,#111) 12%, transparent);
+  font:inherit;font-size:13.5px;font-weight:700;color:var(--ink,#111);
+  transition:border-color .16s,background .16s;
+}
+#syuiSheet .syui-lang:hover{border-color:color-mix(in srgb,var(--ink,#111) 26%, transparent)}
+#syuiSheet .syui-lang .nm{display:flex;flex-direction:column;line-height:1.2}
+#syuiSheet .syui-lang .nm small{font-size:9.5px;color:color-mix(in srgb,var(--ink,#111) 55%, transparent);font-weight:800;letter-spacing:.08em;margin-top:3px}
+#syuiSheet .syui-lang .tick{width:17px;height:17px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink,#111) 24%, transparent);display:grid;place-items:center;flex:0 0 auto}
+#syuiSheet .syui-lang .tick svg{width:10px;height:10px;stroke:transparent;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#syuiSheet .syui-lang[aria-checked="true"]{border-color:color-mix(in srgb,var(--sy-a,var(--green,#123A2E)) 55%, transparent);background:color-mix(in srgb,var(--sy-a,var(--green,#123A2E)) 8%, var(--card,#fff))}
+#syuiSheet .syui-lang[aria-checked="true"] .tick{background:var(--sy-a,var(--green,#123A2E));border-color:var(--sy-a,var(--green,#123A2E))}
+#syuiSheet .syui-lang[aria-checked="true"] .tick svg{stroke:#fff}
+#syuiSheet .syui-note{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:color-mix(in srgb,var(--ink,#111) 58%, transparent);text-align:center}
+#syuiSheet .syui-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;border-top:1px solid color-mix(in srgb,var(--ink,#111) 12%, transparent);margin-top:18px}
+#syuiSheet .syui-row b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
+#syuiSheet .syui-row span{display:block;font-size:11.5px;line-height:1.5;margin-top:2px;color:color-mix(in srgb,var(--ink,#111) 58%, transparent)}
+#syuiSheet .syui-sw{position:relative;width:48px;height:28px;flex:0 0 auto;border-radius:99px;cursor:pointer;border:1px solid color-mix(in srgb,var(--ink,#111) 22%, transparent);background:color-mix(in srgb,var(--ink,#111) 8%, var(--card,#fff));transition:background .2s,border-color .2s}
+#syuiSheet .syui-sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+#syuiSheet .syui-sw[aria-checked="true"]{background:var(--sy-a,var(--green,#123A2E));border-color:var(--sy-a,var(--green,#123A2E))}
+#syuiSheet .syui-sw[aria-checked="true"]::after{transform:translateX(20px)}
+body.syui-lock{overflow:hidden !important}
+
+/* keep language controls off the main screen (they live in Settings) */
+.langbar,.langbarwrap,#langSel,.lang > #langSel,label.lang:has(#langSel),.util .langSelWrap{display:none !important}
