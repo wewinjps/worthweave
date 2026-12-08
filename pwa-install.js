@@ -136,8 +136,6 @@
     box.appendChild(go);
     box.appendChild(x);
     (document.body || document.documentElement).appendChild(box);
-    var lift = bottomClearance();
-    if (lift) box.style.bottom = "calc(" + lift + "px + env(safe-area-inset-bottom))";
     return box;
   }
 
@@ -146,9 +144,23 @@
     if (get("localStorage", KEY) === "1") return;
     if (get("sessionStorage", KEY) === "1") return;
     var el = build();
+    lift(el);
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { el.classList.add("in"); });
     });
+  }
+
+  // 고정 탭바 높이는 페이지가 다 그려진 뒤에 확정되므로,
+  // 처음 몇 초 동안 다시 재어 위치를 맞춥니다.
+  function lift(el) {
+    var tries = 0;
+    (function tick() {
+      if (!el || !el.parentNode) return;
+      var pad = bottomClearance();
+      el.style.bottom = pad
+        ? "calc(" + pad + "px + env(safe-area-inset-bottom))" : "";
+      if (++tries < 10) setTimeout(tick, 500);
+    })();
   }
 
   function close() {
