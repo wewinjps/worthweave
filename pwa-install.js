@@ -55,20 +55,29 @@
   }
 
   // 화면 맨 아래에 고정된 탭바가 있으면 그 높이만큼 띄워 겹치지 않게 합니다.
+  // (인트로 모달이 덮고 있어도 찾도록 스택 전체를 훑습니다)
   function bottomClearance() {
     try {
-      var el = document.elementFromPoint(Math.round(window.innerWidth / 2),
-                                         Math.round(window.innerHeight - 6));
-      for (var i = 0; el && i < 8; i++) {
-        var cs = window.getComputedStyle(el);
-        if (cs.position === "fixed" || cs.position === "sticky") {
-          var r = el.getBoundingClientRect();
-          if (r.height > 20 && r.height < 180 && r.bottom >= window.innerHeight - 6) {
-            return Math.round(r.height + 10);
+      var x = Math.round(window.innerWidth / 2);
+      var y = Math.round(window.innerHeight - 6);
+      var stack = document.elementsFromPoint
+        ? document.elementsFromPoint(x, y)
+        : [document.elementFromPoint(x, y)];
+      for (var k = 0; k < stack.length; k++) {
+        var el = stack[k];
+        for (var i = 0; el && i < 8; i++) {
+          var cs = window.getComputedStyle(el);
+          if (cs.position === "fixed" || cs.position === "sticky") {
+            var r = el.getBoundingClientRect();
+            if (r.height > 20 && r.height < 180 &&
+                r.bottom >= window.innerHeight - 6 &&
+                r.width > window.innerWidth * 0.4) {
+              return Math.round(r.height + 10);
+            }
+            break;
           }
-          return 0;
+          el = el.parentElement;
         }
-        el = el.parentElement;
       }
     } catch (e) {}
     return 0;
