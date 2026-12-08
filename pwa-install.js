@@ -54,6 +54,26 @@
     try { window[store].setItem(key, val); } catch (e) {}
   }
 
+  // 화면 맨 아래에 고정된 탭바가 있으면 그 높이만큼 띄워 겹치지 않게 합니다.
+  function bottomClearance() {
+    try {
+      var el = document.elementFromPoint(Math.round(window.innerWidth / 2),
+                                         Math.round(window.innerHeight - 6));
+      for (var i = 0; el && i < 8; i++) {
+        var cs = window.getComputedStyle(el);
+        if (cs.position === "fixed" || cs.position === "sticky") {
+          var r = el.getBoundingClientRect();
+          if (r.height > 20 && r.height < 180 && r.bottom >= window.innerHeight - 6) {
+            return Math.round(r.height + 10);
+          }
+          return 0;
+        }
+        el = el.parentElement;
+      }
+    } catch (e) {}
+    return 0;
+  }
+
   function paint() {
     if (document.getElementById("pwainst-style")) return;
     var css = [
@@ -116,6 +136,8 @@
     box.appendChild(go);
     box.appendChild(x);
     (document.body || document.documentElement).appendChild(box);
+    var lift = bottomClearance();
+    if (lift) box.style.bottom = "calc(" + lift + "px + env(safe-area-inset-bottom))";
     return box;
   }
 
