@@ -1,5 +1,5 @@
 /* WorthWeave 워스위브 — 일자리 매칭 — installable offline shell (own service worker, scope ./) */
-const CACHE = "worthweave-v3";
+const CACHE = "worthweave-v4";
 const CORE = [
   "./",
   "./index.html",
@@ -51,6 +51,21 @@ self.addEventListener("fetch", function (event) {
           );
         });
       })
+    );
+    return;
+  }
+
+  // 설치 스크립트와 매니페스트는 항상 최신을 먼저 확인합니다.
+  var path = url.pathname;
+  if (path.slice(-15) === "/pwa-install.js" || path.slice(-13) === "/manifest.json") {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      }).catch(function () { return caches.match(req); })
     );
     return;
   }

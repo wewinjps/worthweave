@@ -177,6 +177,16 @@
     show: show,
     prompt: prompt,
     get available() { return !!deferred; },
-    get visible() { return !!box; }
+    get visible() { return !!box; },
+    state: function () {
+      return {
+        deferred: !!deferred,
+        shown: !!box,
+        dismissed: get("localStorage", KEY) === "1",
+        seen: get("sessionStorage", KEY) === "1",
+        standalone: standalone(),
+        key: KEY
+      };
+    }
   };
 })();
