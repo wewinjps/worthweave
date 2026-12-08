@@ -1,9 +1,10 @@
 /* WorthWeave 워스위브 — 일자리 매칭 — installable offline shell (own service worker, scope ./) */
-const CACHE = "worthweave-v1";
+const CACHE = "worthweave-v3";
 const CORE = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./pwa-install.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon-180.png"

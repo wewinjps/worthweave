@@ -12,7 +12,10 @@
   if (window.__pwaInstallLoaded) return;
   window.__pwaInstallLoaded = true;
 
-  var KEY = "pwa-install-dismissed";
+  // 여섯 앱이 같은 도메인(wewinjps.github.io) 아래 경로만 다르므로,
+  // 저장 키를 앱 경로별로 나눠야 한 앱에서 닫아도 다른 앱은 그대로 뜽니다.
+  var KEY = "pwa-install-dismissed:" +
+    (location.pathname.replace(/\/+$/, "") || "/");
   var deferred = null;   // beforeinstallprompt 이벤트 보관
   var box = null;        // 배너 엘리먼트
   var timer = null;
