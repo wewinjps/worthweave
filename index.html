@@ -345,7 +345,8 @@ ul,ol{padding:0;list-style:none}
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="WorthWeave">
 <meta name="application-name" content="WorthWeave">
-<script>(function(){if(!("serviceWorker" in navigator))return;window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});});})();</script>
+<script>(function(){if(!("serviceWorker" in navigator))return;navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});})();</script>
+<script src="pwa-install.js"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
