@@ -1,5 +1,5 @@
 /* WorthWeave 워스위브 — 일자리 매칭 — installable offline shell (own service worker, scope ./) */
-const CACHE = "worthweave-v4";
+const CACHE = "worthweave-v5";
 const CORE = [
   "./",
   "./index.html",
