@@ -1,6 +1,7 @@
 /* WorthWeave 워스위브 — 일자리 매칭 — installable offline shell (own service worker, scope ./) */
-const CACHE = "worthweave-v12-i1212";
+const CACHE = "worthweave-v13-i1212b";
 const CORE = [
+  "./icon-install.js",
   "./",
   "./index.html",
   "./manifest.json",
