@@ -1,5 +1,5 @@
 /* WorthWeave 워스위브 — 일자리 매칭 — installable offline shell (own service worker, scope ./) */
-const CACHE = "worthweave-v13-i1212b";
+const CACHE = "worthweave-v13-i1212b-u1215";
 const CORE = [
   "./icon-install.js",
   "./",
@@ -24,7 +24,7 @@ self.addEventListener("install", function (event) {
 self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; })
+      return Promise.all(keys.filter(function (k) { return k.indexOf("worthweave-") === 0 && k !== CACHE; })
         .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -83,4 +83,10 @@ self.addEventListener("fetch", function (event) {
       return hit || network;
     })
   );
+});
+
+/* 🔄 새 버전 즉시 반영 (2026-12-15a) — 페이지의 「업데이트 받기」가 SKIP_WAITING 을 보내면
+   대기 상태를 건너뛰고 바로 활성화한다. (아이콘은 그대로, 화면만 새 버전으로) */
+self.addEventListener("message", function (e) {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
 });
